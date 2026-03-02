@@ -19,7 +19,7 @@ export default defineNuxtConfig({
         head: {
             script: [
                 {
-                    innerHTML: `(function(){try{const t=localStorage.getItem('universal_jenga_theme');if(t&&JSON.parse(t)==='dark'){document.documentElement.classList.add('dark');}}else{document.documentElement.classList.add('dark');}}catch(e){}})();`,
+                    innerHTML: `(function(){try{const t=localStorage.getItem('app_theme');if(t&&JSON.parse(t)==='dark'){document.documentElement.classList.add('dark')}else{document.documentElement.classList.add('dark')}}catch(e){}})();`,
                     type: "text/javascript",
                 },
             ],
@@ -66,7 +66,7 @@ export default defineNuxtConfig({
         },
     },
     site: {
-        url: "https://universaljenga.crowd-nation.com",
+        url: process.env.SITE_URL || "http://localhost:3000",
     },
     alias: {
         "@": resolve(__dirname, "."),

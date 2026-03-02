@@ -1,6 +1,6 @@
 import { defineStore } from "pinia";
 import { isValidTheme, type Theme } from "~/types/settings";
-https://github.com/WlanKabL/nuxt4-templatehttps://github.com/WlanKabL/nuxt4-template
+
 export const useSettingsStore = defineStore("settings", () => {
     const { locales, setLocale } = useI18n();
 
@@ -13,7 +13,7 @@ export const useSettingsStore = defineStore("settings", () => {
     }
 
     // Single source of truth - localStorage with validation
-    const currentLocale = useLocalStorage<string>("universal_jenga_locale", "en", {
+    const currentLocale = useLocalStorage<string>("app_locale", "en", {
         writeDefaults: false,
         serializer: {
             read: (value: string | null) => {
@@ -28,7 +28,7 @@ export const useSettingsStore = defineStore("settings", () => {
         },
     });
 
-    const currentTheme = useLocalStorage<Theme>("universal_jenga_theme", "dark", {
+    const currentTheme = useLocalStorage<Theme>("app_theme", "dark", {
         writeDefaults: false,
         serializer: {
             read: (value: string | null) => {
